@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meeting Summarizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div class="eyebrow"><span></span> Meeting intelligence</div>
+        <h1>Turn conversations into <em>clear next steps.</em></h1>
+        <p class="intro">Upload a recording to get an accurate transcript, key decisions, and ready-to-own action items.</p>
+      </header>
+      <section class="upload-card" aria-labelledby="upload-heading">
+        <div><h2 id="upload-heading">Process a meeting</h2><p>MP3, M4A, WAV, MP4, or WebM · up to 25 MB</p></div>
+        <form id="upload-form">
+          <label class="title-label">Meeting title <input name="title" placeholder="e.g. Weekly product sync" /></label>
+          <label class="dropzone" id="dropzone"><input name="audio" type="file" accept="audio/*,.mp3,.m4a,.wav,.mp4,.webm" required /><span class="upload-icon">↑</span><strong>Choose an audio recording</strong><small>or drag and drop it here</small><span id="file-name"></span></label>
+          <button id="submit" type="submit">Transcribe & summarize <span>→</span></button>
+        </form>
+      </section>
+      <p class="status" id="status" aria-live="polite"></p>
+      <section class="meetings" id="meetings" aria-live="polite"><div class="empty">No meetings processed yet. Your summaries will appear here.</div></section>
+    </main>
+    <template id="meeting-template">
+      <article class="meeting">
+        <div class="meeting-head"><div><p class="date"></p><h2 class="meeting-title"></h2></div><button class="toggle" aria-expanded="true">Hide details</button></div>
+        <div class="meeting-body">
+          <section><h3>Summary</h3><p class="summary"></p></section>
+          <div class="grid"><section><h3>Key decisions</h3><ul class="decisions"></ul></section><section><h3>Risks & follow-ups</h3><ul class="risks"></ul></section></div>
+          <section><h3>Action items</h3><div class="actions"></div></section>
+          <details><summary>View full transcript</summary><p class="transcript"></p></details>
+        </div>
+      </article>
+    </template>
+    <script src="/app.js"></script>
+  </body>
+</html>
